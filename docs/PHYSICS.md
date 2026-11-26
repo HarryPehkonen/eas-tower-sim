@@ -74,6 +74,43 @@ two differ by 6×. Same coupling, different self-inductance. Generate the number
   which is why EAS is finicky in real stores. A lumped proxy (shorted lossy loops) is the honest way
   to include it, and it is not in yet.
 
+## Metal environment proxy (v0)
+
+Metal near a gate is modelled as **shorted loops**: R from resistivity and conductor cross-section,
+L from the loop geometry, every mutual inductance from Neumann integration, no capacitance. All
+three real effects fall out of the one coupled solve — energy absorption, detuning of the pedestal
+coil, and the re-radiated field that moves a label off the frequency the gate listens on.
+
+The number that matters is not the label's own signal but the **margin against the metal's own
+background** at the receiver: a gate can subtract a steady baseline, but the label still has to
+stand out above the metal.
+
+| scenario | label's signal | metal's background | margin |
+| --- | --- | --- | --- |
+| no metal | 0.00 dB | — | — |
+| steel shelf, 30 cm outboard | 0.00 dB | −81.42 dB | +81.42 dB |
+| alu sheet 5 mm behind the label | **−3.04 dB** | **+25.25 dB** | **−28.29 dB** |
+| alu foil 3 cm from the label | −1.28 dB | +3.33 dB | −4.61 dB |
+
+**The finding that matters for service work:** a metal sheet 5 mm behind a label costs the label
+about 3 dB and puts the metal roughly **25 dB above the label** at the receiver — a −28 dB margin.
+The gate is listening to the metal, not the label. That is the physical reason a label stuck to a
+can or foil becomes undetectable, and it is a *detuning* effect as much as an amplitude one: the
+sheet's re-radiated field drags the label's resonance, which is why the dipole in the field map
+warps rather than simply fading.
+
+**Honest failure, recorded rather than tuned away.** The first attempt modelled a large sheet as
+many parallel thin strips, expecting convergence as the mesh got finer. It does not converge: the
+background falls monotonically with strip count (−61.63 dB at 2 strips, −81.42 at 8, −91.16 at 32)
+and the absolute magnitudes for a 1.0 × 1.8 m steel panel 30 cm from a pedestal are orders of
+magnitude too small — the shelf row above is therefore **not usable**. The cause is physical, not
+numerical: **eddy currents in a sheet circulate at the scale of the field, not at the scale of an
+arbitrary mesh.** For a small object in a nearly uniform field that scale is the object itself, so
+one loop is right; for a large sheet in a pedestal's field that scale is of the order of the
+pedestal's own dimensions. A large sheet needs loops sized to the field, or a sheet-impedance
+formulation — and the effective loop geometry is precisely what the calibration measurement should
+fix. Until then: **the label-side results are usable; the structure-side magnitudes are not.**
+
 ## Calibration plan (what makes this a tool rather than a toy)
 
 1. NanoVNA S21 sweep of one real label → f0 and Q.
