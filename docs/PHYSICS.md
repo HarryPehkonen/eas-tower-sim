@@ -119,3 +119,29 @@ fix. Until then: **the label-side results are usable; the structure-side magnitu
 4. Only then predict the multi-label case, and check it against the gate.
 5. When a prediction fails, treat it as a *model* error — ask what was left out — rather than
    fudging parameters until the curve looks right.
+
+### What that needs, and what it costs in Canada (prices checked 2026-11-25)
+
+The one instrument that does **both** required jobs is a **NanoVNA-H4**: 10 kHz – 1.5 GHz, so it
+reaches the 58 kHz AM band *and* 8.2 MHz RF, and it measures **phase**, which is what a
+polarity/tuning diagnosis turns on.
+
+| item | where | price |
+| --- | --- | --- |
+| NanoVNA-H4 (cal kit + cables usually included) | Amazon.ca | **CAD 115–140** |
+| same, cheapest route | AliExpress | CAD 70–100, 2–6 weeks, duty/returns on you |
+| tinySA Basic (100 kHz–350 MHz, RF only, + signal generator) | Amazon.ca / AliExpress | CAD ~100–150 |
+| tinySA Ultra / Ultra+ (5.3–7.3 GHz) | Amazon.ca | CAD **322–400** |
+| SMA attenuator set, cables, adapters | **Mouser.ca / DigiKey.ca** | CAD 15–35 — CAD billing, no brokerage surprises |
+| H-field loop probe (or build one) | AliExpress, or the parts bin | CAD 20–40 |
+
+Notes that matter more than the prices:
+
+- **The tinySA does not see 58 kHz.** Its low input starts at 100 kHz, so the AM band is out of
+  scope — and it has no phase measurement, so it cannot answer the polarity question. It is a
+  spectrum tool (interference hunting, jammers, harmonics), not the calibration instrument.
+- **The Ultra costs three times the H4** and still can't do the one thing the H4 can. Buy the H4
+  first; a spectrum analyzer is a later, optional companion.
+- **Mouser/DigiKey do not stock NanoVNA or tinySA** (no such product line), but they are the right
+  place for the attenuators, cables and a proper cal kit — billed in CAD with no courier brokerage,
+  which is the part that bites when ordering from US ham dealers.
