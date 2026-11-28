@@ -83,7 +83,7 @@ txt(ax1, 12, 32.2, "few turns: low source impedance suits the mic input", 8.0, G
 wire(ax1, [(24, Y), (40, Y)]); wire(ax1, [(4, YB), (40, YB)])
 for x in np.arange(25.5, 40, 2.0):
     wire(ax1, [(x, Y), (x + 1.0, YB)], color="#8b9aa8", lw=1.0)
-txt(ax1, 22, 14.0, "twisted pair — so the leads can’t act as a second loop",
+txt(ax1, 22, 15.6, "twisted pair — so the leads can’t act as a second loop",
     8.0, GREY, ha="left")
 
 # clamp
@@ -93,12 +93,12 @@ diode(ax1, 47, 25.6, up=True, s=1.6)          # cathode up
 diode(ax1, 47, 22.0, up=False, s=1.6)         # cathode down
 wire(ax1, [(47, 20.4), (47, YB)]); wire(ax1, [(47, 27.2), (47, Y), (55, Y)])
 txt(ax1, 47, 30.6, "2 × 1N5819", 8.2, INK)
-txt(ax1, 47, 12.6, "clamps/limits a strong field", 8.0, GREY)
+txt(ax1, 47, 13.2, "clamps/limits a strong field", 8.0, GREY)
 
 # DC block
 cap(ax1, 55, YB, Y)
 txt(ax1, 60.5, 30.6, "0.1 µF", 8.2, INK)
-txt(ax1, 60.5, 12.6, "blocks jack plug-in bias", 8.0, GREY)
+txt(ax1, 60.5, 10.4, "blocks jack plug-in bias", 8.0, GREY)
 wire(ax1, [(55, YB), (66, YB)]); wire(ax1, [(55, Y), (66, Y)])
 
 # laptop
@@ -110,9 +110,9 @@ txt(ax1, 87, 24.2, "-r 192000  -c 2   →  spectrum", 8.2, INK)
 txt(ax1, 87, 21.0, "turn Capture to ~20, boost to 0", 8.0, GREY)
 txt(ax1, 87, 17.8, "every part already in the bins", 8.2, GREEN, weight="bold")
 
-txt(ax1, 3, 8.6, "λ(58 kHz) = 5.2 km, so a 1 m lead is λ/5000: lead length, shielding and a PCB are "
+txt(ax1, 3, 7.4, "λ(58 kHz) = 5.2 km, so a 1 m lead is λ/5000: lead length, shielding and a PCB are "
                  "irrelevant here — deadbug is correct.", 8.2, GREY, ha="left")
-txt(ax1, 3, 5.2, "No tuning capacitor in stage 1: the mic input’s ~2 kΩ load flattens a tuned loop "
+txt(ax1, 3, 4.0, "No tuning capacitor in stage 1: the mic input’s ~2 kΩ load flattens a tuned loop "
                  "anyway. Tune in stage 2, where the buffer stops the loading.",
     8.2, GREY, ha="left")
 
