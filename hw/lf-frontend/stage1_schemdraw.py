@@ -56,9 +56,6 @@ with schemdraw.Drawing(show=False) as d:
     d.add(el.Line().at(plug.pin2).down().length(1.2))
     d.add(el.Ground())
 
-    d.add(el.Label().label('C1 tunes L1 to 58 kHz.\nD1/D2 clamp a strong field.',
-                           loc=(0, -3.4)))
-
 d.save('stage1_schemdraw.svg')
 d.save('stage1_schemdraw.png', dpi=180)
 print('wrote stage1_schemdraw.svg and .png')
