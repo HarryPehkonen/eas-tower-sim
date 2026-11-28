@@ -30,8 +30,8 @@ with schemdraw.Drawing(show=False) as d:
 
     # ══════════════════ transmitter row (above) ══════════════════
     tx = d.add(el.Line().right().length(1.4)
-               .label('D7  (PA8)\n58 kHz square', loc='top', ofst=0.7))
-    d.add(el.Resistor().right().label('R3\n47–100 Ω', loc='top', ofst=0.5))
+               .label('D7  (PA8)', loc='top', ofst=0.7))
+    d.add(el.Resistor().right().label('R3\n47–100 Ω', loc='top', ofst=0.9))
     d.add(el.Inductor2().right()
           .label('L2  coil B\n20–40 turns\n36 mm former, non-metal', loc='top', ofst=0.9))
     d.add(el.Line().right().length(1.0))
@@ -66,20 +66,20 @@ with schemdraw.Drawing(show=False) as d:
     d.add(el.Vdd().at(r1.end).label('3V3', loc='right', ofst=0.2))
 
     d2 = d.add(el.Diode().down().flip().at(taps[2].center).length(2.5)
-               .label('D2  1N5819\n(reversed)', loc='left', ofst=0.4))
+               .label('D2  1N5819', loc='left', ofst=0.4))
     d.add(el.Ground())
 
     d.add(el.Resistor().down().at(taps[3].center).length(2.5)
-          .label('R2  10 kΩ', loc='right', ofst=0.4))
+          .label('R2  10 kΩ', loc='left', ofst=0.4))
     d.add(el.Ground())
 
     # ── the pin's bypass, then the optional tuning capacitor ────────────────────
     d.add(el.Capacitor2().down().at(taps[4].center).length(2.5)
-          .label('C2  100 nF', loc='right', ofst=0.4))
+          .label('C2  100 nF', loc='left', ofst=0.4))
     d.add(el.Ground())
 
     d.add(el.Capacitor2().down().at(taps[5].center).length(2.5)
-          .label('C1  0.1 µF\noptional: tunes\nthe loop', loc='right', ofst=0.4))
+          .label('C1  0.1 µF\noptional', loc='left', ofst=0.4))
     d.add(el.Ground())
 
     d.save('bench_rig.svg')
