@@ -67,6 +67,14 @@ static void dma_init(void) {
     HAL_NVIC_EnableIRQ(DMA2_Stream0_IRQn);
 }
 
+// Enabling the interrupt without defining its handler is a hang, not a warning: the first
+// transfer-complete vectors to the startup file's Default_Handler, which is an infinite loop,
+// and the firmware stops mid-capture with no output at all. HAL_ADC_Start_DMA runs the DMA in
+// interrupt mode, so the handler has to exist even though nothing here needs the callback.
+extern "C" void DMA2_Stream0_IRQHandler(void) {
+    HAL_DMA_IRQHandler(&hdma_adc1);
+}
+
 static void adc_init(void) {
     __HAL_RCC_ADC1_CLK_ENABLE();
     __HAL_RCC_GPIOA_CLK_ENABLE();
