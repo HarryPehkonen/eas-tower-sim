@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" font-family="DejaVu Sans, Verdana, Helvetica, Arial, sans-serif">
+<rect width="1240" height="700" fill="#ffffff"/>
+<text x="34" y="46" font-size="25" font-weight="bold" fill="#1a1a1a">Stage 1 — 58 kHz EAS receiver: loop straight into the laptop</text>
+<text x="34" y="72" font-size="14.5" fill="#5a6b7a">Build this tonight: four parts, no power supply, deadbug. Capture at 192 kHz and read the 56–62 kHz window.</text>
+<line x1="34" y1="86" x2="1206" y2="86" stroke="#d6dde4" stroke-width="1.5"/>
+<path d="M 90 330 A 17 17 0 0 1 124 330" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M 124 330 A 17 17 0 0 1 158 330" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M 158 330 A 17 17 0 0 1 192 330" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M 192 330 A 17 17 0 0 1 226 330" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text x="158" y="292" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">L1</text>
+<text x="158" y="268" font-size="13.5" fill="#1a1a1a" text-anchor="middle" font-weight="bold">air loop, 2–4 turns, ~30 cm square</text>
+<text x="158" y="286" font-size="12.8" fill="#b3261e" text-anchor="middle" font-weight="normal">no ferrite — it saturates in a tower’s field</text>
+<polyline points="90,330 70,330 70,520" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="70,520 70,534" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="50,534 90,534" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="57,541 83,541" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="64,548 76,548" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="226,330 330,330" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="275" y="304" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">twist these two leads together</text>
+<circle cx="300" cy="330" r="4.0" fill="#1a1a1a"/>
+<polyline points="300,330 300,352" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,352 300,359.0" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="285,389.0 315,389.0 300,359.0" fill="#1a1a1a"/>
+<polyline points="285,359.0 315,359.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,359.0 300,396" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,396 300,403.0" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="285,403.0 315,403.0 300,433.0" fill="#1a1a1a"/>
+<polyline points="285,433.0 315,433.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,433.0 300,440" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,440 300,520" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,520 300,534" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="280,534 320,534" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="287,541 313,541" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="294,548 306,548" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325" y="390" font-size="13" fill="#0b5fa5" text-anchor="start" font-weight="bold">D1, D2 — 1N5819 ×2</text>
+<text x="325" y="408" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">clamp a strong field</text>
+<polyline points="300,330 420,330" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="420,330 426.0,330" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="432.0,330 438,330" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="426.0,309 426.0,351" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="432.0,309 432.0,351" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="429.0" y="298" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">C1</text>
+<text x="429.0" y="314" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="normal">0.1 µF</text>
+<polyline points="438,330 520,330" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="479" y="370" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">blocks the jack’s plug-in bias</text>
+<rect x="520" y="234" width="230" height="172" rx="8" fill="#eef4fb" stroke="#0b5fa5" stroke-width="1.9"/>
+<text x="635.0" y="264" font-size="15" fill="#0b5fa5" text-anchor="middle" font-weight="bold">J1 — 3.5 mm TRRS</text>
+<text x="635.0" y="289" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">MIC = sleeve</text>
+<text x="635.0" y="309" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">GND = ring 2</text>
+<text x="635.0" y="329" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">into the laptop’s combo</text>
+<text x="635.0" y="349" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">headset jack</text>
+<rect x="800" y="150" width="400" height="286" rx="7" fill="#f7fafc" stroke="#cfdae4" stroke-width="1.4"/>
+<text x="814" y="175" font-size="13.5" fill="#0b5fa5" text-anchor="start" font-weight="bold">How to run it</text>
+<text x="816" y="184" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">amixer -c0 sset Capture 20</text>
+<text x="816" y="204" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">amixer -c0 sset 'Internal Mic Boost' 0</text>
+<text x="816" y="224" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal"></text>
+<text x="816" y="244" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">./lf-record.sh tower.wav 10</text>
+<text x="816" y="264" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">python3 lf-analyse.py tower.wav --png tower.png</text>
+<text x="816" y="284" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal"></text>
+<text x="816" y="304" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">Energy in 56–62 kHz = a live tower.</text>
+<text x="816" y="324" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">Pulses show as vertical stripes in the waterfall.</text>
+<text x="60" y="610" font-size="12.8" fill="#5a6b7a" text-anchor="start" font-weight="normal">λ at 58 kHz is 5.2 km, so a 1 m lead is λ/5000: lead length, shielding and a PCB are irrelevant at this frequency. Deadbug is correct.</text>
+<text x="60" y="630" font-size="12.8" fill="#5a6b7a" text-anchor="start" font-weight="normal">No tuning capacitor here on purpose — the mic input’s ~2 kΩ load flattens a tuned loop anyway, so stage 1 keeps few turns and drives it directly.</text>
+</svg>

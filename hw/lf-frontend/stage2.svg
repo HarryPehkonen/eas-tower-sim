@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" font-family="DejaVu Sans, Verdana, Helvetica, Arial, sans-serif">
+<rect width="1240" height="700" fill="#ffffff"/>
+<text x="34" y="46" font-size="25" font-weight="bold" fill="#1a1a1a">Stage 2 — the receiver: high-Z buffer, chopper, ~1 kHz IF</text>
+<text x="34" y="72" font-size="14.5" fill="#5a6b7a">Same front end, then a buffer that stops the loop being loaded, a chopper switched by a 59 kHz tone from the headphone jack, and a low-pass. Tuning is the LO frequency.</text>
+<line x1="34" y1="86" x2="1206" y2="86" stroke="#d6dde4" stroke-width="1.5"/>
+<polyline points="330,130 1180,130" fill="none" stroke="#b3261e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="340,130 340,108" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="330,108 350,108 340,92" fill="#b3261e"/>
+<text x="340" y="82" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="bold">+5 V from a spare USB lead</text>
+<polyline points="90,620 1180,620" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1140,620 1140,634" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1120,634 1160,634" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1127,641 1153,641" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1134,648 1146,648" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1170" y="646" font-size="12.5" fill="#5a6b7a" text-anchor="start" font-weight="normal">GND</text>
+<path d="M 90 420 A 17 17 0 0 1 124 420" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M 124 420 A 17 17 0 0 1 158 420" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M 158 420 A 17 17 0 0 1 192 420" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M 192 420 A 17 17 0 0 1 226 420" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text x="158" y="382" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">L1</text>
+<text x="158" y="356" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">loop, 10–20 turns, air core</text>
+<text x="158" y="374" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">C1 tunes it to 58 kHz</text>
+<polyline points="90,420 70,420 70,620" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="226,420 250,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="240" cy="420" r="4.0" fill="#1a1a1a"/>
+<polyline points="240,460 240,466.0" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="240,472.0 240,478" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="219,466.0 261,466.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="219,472.0 261,472.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="464.0" font-size="13" fill="#0b5fa5" text-anchor="end" font-weight="bold">C1</text>
+<text x="210" y="481.0" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="normal">0.1 µF</text>
+<polyline points="240,420 240,460" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="240,478 240,620" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="420" r="4.0" fill="#1a1a1a"/>
+<polyline points="300,420 300,450" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,450 300,458.0" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="285,488.0 315,488.0 300,458.0" fill="#1a1a1a"/>
+<polyline points="285,458.0 315,458.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,458.0 300,496" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,496 300,504.0" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="285,504.0 315,504.0 300,534.0" fill="#1a1a1a"/>
+<polyline points="285,534.0 315,534.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,534.0 300,542" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300,542 300,620" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325" y="480" font-size="13" fill="#0b5fa5" text-anchor="start" font-weight="bold">D1, D2  1N5819</text>
+<polyline points="300,420 400,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="370" cy="420" r="4.0" fill="#1a1a1a"/>
+<polyline points="370,138 359,150.16666666666666 381,160.5 359,170.83333333333334 381,181.16666666666669 359,191.5 381,201.83333333333334 370,214" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="350" y="170.0" font-size="13" fill="#0b5fa5" text-anchor="end" font-weight="bold">R2</text>
+<text x="350" y="187.0" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="normal">100 kΩ</text>
+<polyline points="370,130 370,138" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="370,214 370,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="410,428 399,440.1666666666667 421,450.5 399,460.8333333333333 421,471.1666666666667 399,481.5 421,491.8333333333333 410,504" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="432" y="460.0" font-size="13" fill="#0b5fa5" text-anchor="start" font-weight="bold">R1</text>
+<text x="432" y="477.0" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="normal">100 kΩ</text>
+<polyline points="410,420 410,428" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="410,504 410,620" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="470" cy="420" r="4.0" fill="#1a1a1a"/>
+<polyline points="400,420 516,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="560" cy="420" r="27" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<polyline points="551,402 551,438" fill="none" stroke="#1a1a1a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="516,420 551,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="551,409 576,393 576,370" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="551,431 576,447 576,470" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="562,406 548,397 552,412" fill="#1a1a1a"/>
+<text x="560" y="472" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">Q1  PN2907A</text>
+<polyline points="576,370 576,230" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="576,230 565,242.16666666666666 587,252.5 565,262.8333333333333 587,273.1666666666667 565,283.5 587,293.8333333333333 576,306" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="598" y="262.0" font-size="13" fill="#0b5fa5" text-anchor="start" font-weight="bold">Re</text>
+<text x="598" y="279.0" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="normal">4.7 kΩ</text>
+<polyline points="576,306 576,130" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="576,470 576,504" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="576" cy="504" r="4.0" fill="#1a1a1a"/>
+<polyline points="576,514 565,526.1666666666666 587,536.5 565,546.8333333333334 587,557.1666666666666 565,567.5 587,577.8333333333334 576,590" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="598" y="546.0" font-size="13" fill="#0b5fa5" text-anchor="start" font-weight="bold">Rc</text>
+<text x="598" y="563.0" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="normal">10 kΩ</text>
+<polyline points="576,590 576,620" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="576,504 622,504 622,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="622,420 628.0,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="634.0,420 640,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="628.0,399 628.0,441" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="634.0,399 634.0,441" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.0" y="388" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">C2</text>
+<text x="631.0" y="404" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="normal">0.1 µF</text>
+<polyline points="640,420 776,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="776" cy="420" r="4.0" fill="#1a1a1a"/>
+<circle cx="760" cy="310" r="27" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/>
+<polyline points="751,292 751,328" fill="none" stroke="#1a1a1a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="716,310 751,310" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="751,299 776,283 776,260" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="751,321 776,337 776,360" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="762,296 748,287 752,302" fill="#1a1a1a"/>
+<text x="760" y="362" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">Q2  PN2907A</text>
+<polyline points="776,260 776,130" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="776,360 776,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="776,540 765,552.1666666666666 787,562.5 765,572.8333333333334 787,583.1666666666666 765,593.5 787,603.8333333333334 776,616" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="798" y="572.0" font-size="13" fill="#0b5fa5" text-anchor="start" font-weight="bold">R4</text>
+<text x="798" y="589.0" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="normal">10 kΩ</text>
+<polyline points="776,420 776,540" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="776,616 776,620" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="716" cy="310" r="4.0" fill="#1a1a1a"/>
+<polyline points="716,150 705,162.16666666666666 727,172.5 705,182.83333333333334 727,193.16666666666669 705,203.5 727,213.83333333333334 716,226" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="696" y="182.0" font-size="13" fill="#0b5fa5" text-anchor="end" font-weight="bold">R5</text>
+<text x="696" y="199.0" font-size="13" fill="#1a1a1a" text-anchor="end" font-weight="normal">4.7 kΩ</text>
+<polyline points="716,130 716,150" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="716,226 716,310" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="654,310 660.0,310" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="666.0,310 672,310" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="660.0,289 660.0,331" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="666.0,289 666.0,331" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="663.0" y="278" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">C3</text>
+<text x="663.0" y="294" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="normal">0.1 µF</text>
+<polyline points="672,310 716,310" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="608,310 654,310" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="438" y="252" width="170" height="118" rx="8" fill="#eef4fb" stroke="#0b5fa5" stroke-width="1.9"/>
+<text x="523.0" y="282" font-size="15" fill="#0b5fa5" text-anchor="middle" font-weight="bold">J2 — headphone</text>
+<text x="523.0" y="307" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">play 59 000 Hz</text>
+<text x="523.0" y="327" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">inaudible, exact</text>
+<polyline points="608,310 608,370" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="776,420 830,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="830,420 836.0,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="842.0,420 848,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="836.0,399 836.0,441" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="842.0,399 842.0,441" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="839.0" y="388" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">C5</text>
+<text x="839.0" y="404" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="normal">0.1 µF</text>
+<polyline points="848,420 880,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="880,420 892.1666666666666,409 902.5,431 912.8333333333334,409 923.1666666666666,431 933.5,409 943.8333333333334,431 956,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="918.0" y="394" font-size="13" fill="#0b5fa5" text-anchor="middle" font-weight="bold">R6</text>
+<text x="918.0" y="410" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="normal">1 kΩ</text>
+<circle cx="984" cy="420" r="4.0" fill="#1a1a1a"/>
+<polyline points="984,450 984,456.0" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="984,462.0 984,468" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="963,456.0 1005,456.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="963,462.0 1005,462.0" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1014" y="454.0" font-size="13" fill="#0b5fa5" text-anchor="start" font-weight="bold">C4</text>
+<text x="1014" y="471.0" font-size="13" fill="#1a1a1a" text-anchor="start" font-weight="normal">47 nF</text>
+<polyline points="984,420 984,450" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="984,468 984,620" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="984,420 1030,420" fill="none" stroke="#1a1a1a" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1030" y="324" width="180" height="172" rx="8" fill="#eef4fb" stroke="#0b5fa5" stroke-width="1.9"/>
+<text x="1120.0" y="354" font-size="15" fill="#0b5fa5" text-anchor="middle" font-weight="bold">J3 — TRRS</text>
+<text x="1120.0" y="379" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">MIC = sleeve</text>
+<text x="1120.0" y="399" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">GND = ring 2</text>
+<text x="1120.0" y="419" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">the 1 kHz IF</text>
+<text x="1120.0" y="439" font-size="12.5" fill="#5a6b7a" text-anchor="middle" font-weight="normal">arrives here</text>
+<text x="500" y="300" font-size="12.3" fill="#5a6b7a" text-anchor="start" font-weight="normal">R1, R2 100 kΩ (bias)   Re 4.7 kΩ   Rc 10 kΩ   R4 10 kΩ   R5 4.7 kΩ   R6 1 kΩ</text>
+<text x="500" y="320" font-size="12.3" fill="#5a6b7a" text-anchor="start" font-weight="normal">C1 0.1 µF (tuning for L ≈ 75 µH)   C2, C3, C5 0.1 µF   C4 47 nF</text>
+<text x="500" y="340" font-size="12.3" fill="#5a6b7a" text-anchor="start" font-weight="normal">Q1, Q2 PN2907A   ·   any value within a factor of two works, junk box decides</text>
+<text x="60" y="660" font-size="12.4" fill="#5a6b7a" text-anchor="start" font-weight="normal">C5/R6/C4 kill the 59 kHz LO leak and the 117 kHz sum before the card sees them. Full duplex: the laptop plays the LO and records at the same time, and because both share one clock the 1 kHz IF carries no crystal error.</text>
+<text x="60" y="680" font-size="12.4" fill="#5a6b7a" text-anchor="start" font-weight="normal">Sweep the LO frequency and read the peak — that is a scalar network analyser for the low band, and how you measure this loop’s resonance and Q without a VNA. Q2 can be a 74HC4066 instead.</text>
+</svg>

@@ -8,6 +8,11 @@ actually needs.
 
 ![schematic](schematic.png)
 
+Two zoomable sheets, drawn as real schematics with designators and values:
+**[stage1.svg](stage1.svg)** — the four-part build for tonight · **[stage2.svg](stage2.svg)** — the
+receiver. Regenerate them with `python schematic_svg.py`; the PNG above is the block overview
+(`schematic.py`). SVG so you can zoom into a value on a phone or open it in Inkscape.
+
 ## Why a sound card can do this at all
 
 The audio input is an analogue-to-digital converter. Two facts make it a radio down here:
@@ -55,17 +60,29 @@ that is a transmitting tower pulsing.
 Adds three things, all of which matter only when the field is weak (mid-aisle, or a tower
 that is under-performing):
 
-1. **A buffer.** A PN2907A emitter follower. It presents a high impedance to a many-turn
-   tuned loop (so the loop is not loaded and its resonance survives) and a low impedance to
-   the mixer. *This is why the resistor assortment matters:* biasing it with 14–360 Ω parts
-   loads the loop flat, so a handful of 1 kΩ–1 MΩ values is the one purchase that is not
-   optional.
+1. **A buffer.** Q1, a PN2907A with emitter degeneration: base to the loop, emitter through
+   Re to +5 V, collector through Rc to ground. Input impedance is roughly β·Re ≈ 470 kΩ in
+   parallel with the bias divider, so a tuned loop keeps its resonance instead of being loaded
+   flat. **Values:** R1, R2 = 100 kΩ, Re = 4.7 kΩ, Rc = 10 kΩ. Any value within a factor of
+   two works — the *recorded* inventory stops at 360 Ω, so dig through the loose 1/4 W pile
+   first; only if there is nothing above 1 kΩ is a resistor assortment worth buying.
 2. **A chopper mixer.** A 74HC4066 (clean) or a PN2907A (already in the bin), switched by a
    square wave from the **headphone jack**. Loop × LO puts the difference at ~1 kHz, where
    every sound card is accurate, and it moves the measurement away from the anti-alias
    filter's ragged region near 96 kHz.
 3. **An RC low-pass** (100 Ω + 0.1 µF) to remove the 59 kHz LO leak and the 117 kHz sum
    before the card sees them.
+
+**Full parts list** (all 1/4 W; any resistor within a factor of two, any capacitor within ±50%):
+R1, R2 = 100 kΩ · Re = 4.7 kΩ · Rc = 10 kΩ · R4 = 10 kΩ · R5 = 4.7 kΩ · R6 = 1 kΩ ·
+C1 = 0.1 µF (tunes L ≈ 75 µH) · C2, C3, C5 = 0.1 µF · C4 = 47 nF · Q1, Q2 = PN2907A ·
+J2, J3 = 3.5 mm sockets · +5 V from a spare USB lead. The caps only set corner frequencies:
+R6 + C4 is a 3.4 kHz low-pass, C5 into the jack's 2 kΩ is ~100 Hz.
+
+Two honest caveats about this first version. The chopper is **unbalanced**, so expect LO
+leak-through — R6/C4 is what removes it; a 74HC4066 replaces the whole stage with a balanced
+switch if you'd rather. And a PN2907A has more 1/f noise at 58 kHz than a JFET: if the pile
+holds a 2N3819, MPF102 or J113, use that for Q1 and leave the chopper as drawn.
 
 The elegant part: **the LO comes from the same clock as the ADC**, so the intermediate
 frequency carries no crystal error, and tuning is a text box rather than a knob:
