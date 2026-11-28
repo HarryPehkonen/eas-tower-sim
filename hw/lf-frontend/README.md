@@ -1,0 +1,120 @@
+# LF front end — using the laptop sound card as an EAS field receiver
+
+A loop, a handful of parts from the bins, and the laptop's audio input give you a working
+receiver for the **58 kHz AM** band — the band no affordable spectrum analyser can reach
+(the tinySA's floor is 100 kHz). It measures presence, strength, and pulse timing of a
+pedestal's field, and it logs, which is what "the towers were going crazy on Tuesday"
+actually needs.
+
+![schematic](schematic.png)
+
+## Why a sound card can do this at all
+
+The audio input is an analogue-to-digital converter. Two facts make it a radio down here:
+
+- **The wavelength is enormous.** λ(58 kHz) = 5.2 km. A one-metre lead is λ/5000, so
+  transmission-line effects, shielding and PCB layout simply do not exist at this frequency.
+  Twisted pair is plenty.
+- **Sample rate is bandwidth.** The hardware in the laptop captures at **192 kHz**, which
+  means a 96 kHz-wide window — comfortably containing both the 58 kHz band and the mains hum
+  that would otherwise be a problem. At the default 48 kHz it could only see to 24 kHz and
+  the band would be invisible.
+
+What it cannot do: **phase**. The mic input is mono. The polarity test (the 180° flip between
+two loops) stays a job for a scope in X-Y mode.
+
+## Stage 1 — the version to build tonight
+
+| Part | Where it comes from |
+|---|---|
+| Loop: 2–4 turns of insulated wire, ~30 cm square | the junk bin |
+| 2 × 1N5819 clamp diodes | DK-10, 4 on hand |
+| 1 × 0.1 µF ceramic (K104K15X7RF5UH5) | on hand ×4 |
+| 3.5 mm TRRS plug | look in the bin; otherwise buy |
+
+Wire it as in the top panel: loop → clamps → 0.1 µF → into the plug's **mic** contact (the
+sleeve on a CTIA plug), ground to the second ring. Point-to-point, in the air, is correct here.
+
+**Why few turns and no tuning capacitor:** the mic input presents roughly 2 kΩ, which flattens
+a tuned loop anyway. Few turns keeps the loop's own source impedance low, so it drives that
+load without loss. This is the insensitive version — on purpose. Stand at a pedestal and the
+field is tens of amperes per metre; a single turn in that field develops most of a volt.
+
+Capture it:
+
+```bash
+./lf-record.sh tower.wav 10
+python3 lf-analyse.py tower.wav --png tower.png
+```
+
+Then look for energy in the 56–62 kHz window, and for vertical stripes in the waterfall —
+that is a transmitting tower pulsing.
+
+## Stage 2 — the receiver
+
+Adds three things, all of which matter only when the field is weak (mid-aisle, or a tower
+that is under-performing):
+
+1. **A buffer.** A PN2907A emitter follower. It presents a high impedance to a many-turn
+   tuned loop (so the loop is not loaded and its resonance survives) and a low impedance to
+   the mixer. *This is why the resistor assortment matters:* biasing it with 14–360 Ω parts
+   loads the loop flat, so a handful of 1 kΩ–1 MΩ values is the one purchase that is not
+   optional.
+2. **A chopper mixer.** A 74HC4066 (clean) or a PN2907A (already in the bin), switched by a
+   square wave from the **headphone jack**. Loop × LO puts the difference at ~1 kHz, where
+   every sound card is accurate, and it moves the measurement away from the anti-alias
+   filter's ragged region near 96 kHz.
+3. **An RC low-pass** (100 Ω + 0.1 µF) to remove the 59 kHz LO leak and the 117 kHz sum
+   before the card sees them.
+
+The elegant part: **the LO comes from the same clock as the ADC**, so the intermediate
+frequency carries no crystal error, and tuning is a text box rather than a knob:
+
+```bash
+./lf-record.sh tower.wav 10 59000          # LO at 59 kHz → the 58 kHz band lands at 1 kHz
+python3 lf-analyse.py tower.wav --if 1000
+```
+
+Sweep the LO and print the peak — that is a **scalar network analyser for the low band**, and
+it is how you characterise your own loop's resonance and Q without owning a VNA yet.
+
+## The loop: measure it, don't guess it
+
+Your component tester (`LOT-0010`) reads inductance. Wind the loop, measure `L`, then
+
+```
+C = 1 / (4π² f² L)          f = 58 kHz → 4π²f² = 1.328e11
+```
+
+| measured L | tuning C for 58 kHz |
+|---|---|
+| 50 µH | 150 nF |
+| **75 µH** | **100 nF** ← matches the 0.1 µF you have |
+| 200 µH | 38 nF |
+| 470 µH | 16 nF |
+| 1 mH | 7.5 nF |
+
+A ten-turn 30 cm loop is in the tens-of-µH region, so a 0.1 µF is likely to be very close.
+**Air core only** — a ferrite rod saturates in a tower's field and lies to you about strength.
+And the resonance does not have to be exact: set the LO to (loop resonance − 1 kHz) and the
+receiver works wherever the loop happens to sit.
+
+## What a session on a tower looks like
+
+1. **At the pedestal:** loop on the ground or held vertical, 1 m away. Record 10 s. You are
+   looking for 56–62 kHz energy and a pulsed envelope.
+2. **The aisle walk:** record at the same spot for each tower pair you switch, and compare
+   peak levels in the CSV. This is the field map — amplitude only.
+3. **Interference:** fluorescent fixtures, neon, LED drivers and switch-mode supplies all
+   throw hash. Record, then have someone kill lights one at a time, and log what disappears.
+   This is the diagnostic no wifi or EAS tool does for you.
+4. **Drift:** leave it recording with `--csv` for an hour and plot the peak over time.
+
+Limits worth stating: the numbers are **relative**, not calibrated field strength; there is no
+phase; and 8.2 MHz RF is a different band for different instruments (tinySA, VNA).
+
+## Roadmap
+
+The same front end into an ESP32 with an SD card makes a **standalone aisle logger** — a pod
+you leave for a week and read afterwards. That is the natural next build, and it needs no
+laptop in the store.
