@@ -14,15 +14,39 @@ and keep the sample interval exact, which is what makes the FFT trustworthy.
 
 ## Wiring
 
-```
-D7 ──[47–100 Ω]── transmit coil (20–40 turns, non-metal former) ── GND
+**The full sheet, with every part and pin, is `bench_rig.svg` (source: `bench_rig_schematic.py`).**
+The pin map is the whole interface:
 
-A0 ──┬── receive loop, lead 1
-     ├── 10 kΩ ── 3.3 V
-     ├── 10 kΩ ── GND
-     └── 100 nF ── GND
-     (receive loop, lead 2 ── GND)
+| What | Nucleo pin | Arduino name | Notes |
+|---|---|---|---|
+| Coil B drive | PA8 | **D7** | TIM1_CH1, 58 kHz square, through 47–100 Ω |
+| Loop A input | PA0 | **A0** | ADC1_IN0, at the bias divider's midpoint |
+| Ground | GND | GND | one common ground for both sides |
+| 3V3 | 3V3 | 3V3 | divider top and the D1 clamp cathode |
+| Heartbeat LED | PA5 | D13 | built in — leave it alone |
+
+**Corrected: the clamps go to the rails, not anti-parallel to ground.** For *field strength* work,
+an anti-parallel pair to ground would clip the measurement at ±0.3 V — the very thing you are
+trying to read. So **D1's anode sits on the signal node with its cathode to 3V3**, and **D2 is
+reversed, with its cathode on the node and its anode to ground**. That keeps the full ±1.65 V
+around the bias available. It also means there is **no series capacitor** on this front end: the
+bias divider sets the DC point, which is exactly what the ADC wants.
+
 ```
+D7 (PA8) ──[47–100 Ω]── coil B ── GND
+
+A0 (PA0) ──┬── loop lead 1
+           ├── D1 ── 3V3        (cathode up)
+           ├── R1 10 kΩ ── 3V3
+           ├── D2 ── GND        (reversed)
+           ├── R2 10 kΩ ── GND
+           └── C2 100 nF ── GND
+           (loop lead 2 ── GND)
+```
+
+Optional: a **C1 of 0.1 µF across the loop** tunes it to 58 kHz for maximum sensitivity — but
+leave it off when you sweep for the loop's own resonance, because a tuned loop flattens the very
+curve you are measuring.
 
 The bias is not optional. The loop produces a bipolar signal and the ADC only accepts 0–3.3 V, so
 the divider puts A0 at 1.65 V and the signal swings around it. Two notes:
