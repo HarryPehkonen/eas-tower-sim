@@ -95,6 +95,42 @@ python3 lf-analyse.py tower.wav --if 1000
 Sweep the LO and print the peak — that is a **scalar network analyser for the low band**, and
 it is how you characterise your own loop's resonance and Q without owning a VNA yet.
 
+## Building it: breadboard, formers, and which coil is which
+
+![block diagram](block.png)
+
+**Breadboard first — it is fine here.** At 58 kHz the wavelength is 5.2 km, so a breadboard's
+contact resistance and stray inductance are irrelevant; the electrical reasons breadboards are bad
+at RF do not exist at this frequency. Solder pin headers onto the XIAO so it plugs in (the header
+kit on hand covers this), keep the loop's leads in a screw terminal or twisted rather than in a
+breadboard row, and move to the pad-per-hole board once it works — that is what the build sheets
+assume.
+
+**Two coils, and they are not interchangeable:**
+
+| | Coil A — receiver | Coil B — transmitter |
+|---|---|---|
+| Turns | 2–4, about 30 cm square | 20–40 on a 30–40 mm former |
+| Driven by | nothing — the field drives it | XIAO D1, through 47–100 Ω |
+| Core | **air only, always** | plastic/cardboard/PVC; a ferrite rod would multiply the field if you want a stronger source |
+| Role | stage 1's antenna | bench testing and calibration only |
+
+**The former** is just the shape you wind the wire around, and it **stays in** — it becomes the
+coil's structure. What matters is the material: **never metal**, because a metal former is a
+shorted turn that destroys the coil's inductance and Q. Plastic, cardboard, wood, PVC pipe, a pill
+bottle, a food container, a plastic bucket rim, a picture frame or a hula hoop all work. What
+sets sensitivity is **turns × area**, not the former.
+
+**And you are reading the design correctly:** stage 1 is the detector with its coil, and yes there
+is a second coil to transmit with — that is precisely what the XIAO drives. At a real site you
+don't need it at all: the pedestal is the transmitter, throwing 0–200 A/m, and coil A receives it
+exactly as it does on the bench. The only difference between bench and site is which transmitter
+you are listening to.
+
+**One pin, two different jobs, never at the same time.** In bench mode D1 drives *coil B* through a
+resistor. In stage 2 the same pin drives the *chopper* through a capacitor — a wire, no coil.
+That is the whole reason the diagram has two panels.
+
 ## The loop: measure it, don't guess it
 
 Your component tester (`LOT-0010`) reads inductance. Wind the loop, measure `L`, then
