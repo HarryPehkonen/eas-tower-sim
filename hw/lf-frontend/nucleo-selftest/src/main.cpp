@@ -98,13 +98,11 @@ static void adc_init(void) {
     c.Offset       = 0;                          // and still tolerant of the bias divider
     HAL_ADC_ConfigChannel(&hadc1, &c);
 
-    // STM32duino's HAL configuration omits the ADCEx module, so the F4 self-calibration is done
-    // by register, in the order the reference manual gives: power the ADC, set CAL, wait for it
-    // to clear. It only removes offset error, but it costs two lines.
-    hadc1.Instance->CR2 |= ADC_CR2_ADON;
-    HAL_Delay(1);
-    hadc1.Instance->CR2 |= ADC_CR2_CAL;
-    while (hadc1.Instance->CR2 & ADC_CR2_CAL) { }
+    // No self-calibration call. STM32duino's pack omits both the ADCEx module and the
+    // ADC_CR2_CAL bit name for this device — I checked every other symbol used here and they
+    // are all present — and the F4's calibration only trims offset error. This measurement is
+    // relative: dBFS against the array's own peak, plus a bias check good to tens of
+    // millivolts. HAL_ADC_Start_DMA powers the ADC, so there is nothing to do here.
 }
 
 static void trigger_init(void) {
