@@ -110,10 +110,23 @@ assume.
 
 | | Coil A — receiver | Coil B — transmitter |
 |---|---|---|
-| Turns | 2–4, about 30 cm square | 20–40 on a 30–40 mm former |
+| Turns | **~8–12, about 30 cm square** (see `loop_sweep.py`) | 20–40 on a 30–40 mm former |
 | Driven by | nothing — the field drives it | XIAO D1, through 47–100 Ω |
 | Core | **air only, always** | plastic/cardboard/PVC; a ferrite rod would multiply the field if you want a stronger source |
 | Role | stage 1's antenna | bench testing and calibration only |
+
+**Corrected: a tuning capacitor belongs in stage 1 too.** An earlier version of this guide said
+the mic input's 2 kΩ load made tuning pointless. The arithmetic says otherwise — the loop's own
+reactance at 58 kHz stays small (255 Ω even at 24 turns), so the input barely loads it and a tuned
+loop still multiplies the level by ten or more. `loop_sweep.py` predicts a **real optimum near ten
+turns** for a tuned 30 cm loop into 2 kΩ: below that the induced EMF is small, above it the loop's
+own reactance shorts the tuned circuit. So stage 1 becomes five parts: clamps, tuning capacitor
+across the loop, DC block, jack.
+
+The exception is deliberate broadband work — scanning 20–90 kHz for an interference source. A
+tuned loop flattens the *shape* of what it receives, so for spectrum hunting leave the tuning
+capacitor out and accept the lower level.
+
 
 **The former** is just the shape you wind the wire around, and it **stays in** — it becomes the
 coil's structure. What matters is the material: **never metal**, because a metal former is a
