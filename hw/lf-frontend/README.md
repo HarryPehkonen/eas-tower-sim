@@ -8,6 +8,10 @@ actually needs.
 
 ![schematic](schematic.png)
 
+**Packaged for the field (decisions only, nothing built): [FIELD-BOX.md](FIELD-BOX.md)** — which coil
+goes in the case and which goes on the cord, the twisted-pair run, the 1602/buzzer/LED decisions and
+the pin map.
+
 Two zoomable sheets, drawn as real schematics with designators and values:
 **[stage1.svg](stage1.svg)** — the four-part build for tonight · **[stage2.svg](stage2.svg)** — the
 receiver. Regenerate them with `python schematic_svg.py`; the PNG above is the block overview
